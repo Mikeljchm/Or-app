@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500&display=swap');
+
+@theme {
+  --color-stone-950: #0d0d0b;
+  --color-gold-500: #b8986a;
+  
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+}
+
+body {
+  background-color: #0d0d0b; /* Mobile wrapper background */
+  color: #0d0d0b;
+  overflow-x: hidden;
+}
+
+/* Custom Minimalist Dot Cursor */
+@media (pointer: fine) {
+  * { cursor: none !important; }
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 12px; height: 12px;
+  background-color: #b8986a;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out, width 0.2s, height 0.2s, opacity 0.2s;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor.hovering {
+  width: 40px; height: 40px;
+  background-color: transparent;
+  border: 1px solid #b8986a;
+  mix-blend-mode: normal;
+}
+
+/* Hide scrollbar */
+.hide-scrollbar {
+  -ms-overflow-style: none; 
+  scrollbar-width: none; 
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Price Typography */
+.font-price {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.05em;
+  font-weight: 400;
+}
+
+.logo-accent {
+  color: #b8986a;
+  font-style: normal;
+}
+
+/* Loader Logo Animation */
+.loader-accent {
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 5px rgba(184,152,106,0.2); color: #b8986a; }
+  50% { text-shadow: 0 0 20px rgba(184,152,106,0.8); color: #e6c89a; }
+}
